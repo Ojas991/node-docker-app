@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All tasks</title>
+  <link rel="stylesheet" href="todos.css">
+</head>
+<body>
+  <main>
+    <h1>All tasks</h1>
+    <table>
+      <thead><tr><th>ID</th><th>Task</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="message"></p>
+    <a href="index.html">Back to add tasks</a>
+  </main>
+
+  <script>
+    async function loadTodos() {
+      try {
+        const res = await fetch('/todos');
+        if (!res.ok) throw new Error();
+        const todos = await res.json();
+        document.getElementById('rows').replaceChildren(...todos.map(todo => {
+          const row = document.createElement('tr');
+          for (const value of [todo.id, todo.title, todo.done ? 'Done' : 'Pending']) {
+            row.insertCell().textContent = value;
+          }
+          return row;
+        }));
+      } catch {
+        document.getElementById('message').textContent =
+          'Could not load tasks. Check that the app is running, then refresh.';
+      }
+    }
+    loadTodos();
+  </script>
+</body>
+</html>

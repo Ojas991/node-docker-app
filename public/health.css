@@ -1,0 +1,14 @@
+.health-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 14px;
+  border: 2px solid #10324a;
+  border-radius: 6px;
+  color: #10324a;
+  text-decoration: none;
+}
+
+.health-button:hover {
+  background: #10324a;
+  color: #fff;
+}

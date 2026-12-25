@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App health</title>
+  <link rel="stylesheet" href="health.css">
+</head>
+<body>
+  <main>
+    <h1 id="status">Checking…</h1>
+    <p id="uptime"></p>
+  </main>
+
+  <script>
+    async function check() {
+      const status = document.getElementById('status');
+      const uptime = document.getElementById('uptime');
+      try {
+        const res = await fetch('/health');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        status.textContent = 'App is healthy';
+        status.className = 'up';
+        uptime.textContent = 'Running for ' + Math.floor(data.uptime) + ' seconds';
+      } catch {
+        status.textContent = 'App is not responding';
+        status.className = 'down';
+        uptime.textContent = '';
+      }
+    }
+    check();
+    setInterval(check, 5000);
+  </script>
+</body>
+</html>
